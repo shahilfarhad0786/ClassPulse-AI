@@ -1,0 +1,48 @@
+.cp-teacher{--ink:#25435a;--rust:#a64c2d;color:var(--ink);text-align:left}
+.cp-teacher h2,.cp-teacher h3,.cp-teacher h4{margin:6px 0 10px;text-align:left}
+.cp-subtitle{font-size:12px;font-weight:750;color:var(--rust);text-transform:uppercase;letter-spacing:1.3px}
+.cp-controls{border:0;margin:16px 0;padding:0;min-width:0}
+.cp-choices,.cp-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.cp-teacher .cp-choices button,.cp-facts>div{padding:15px 12px;border-radius:12px;text-align:left;display:grid;gap:5px;margin:0;color:var(--ink);background:#f5f8fa;border:1px solid #dce5e8;height:auto;white-space:normal}
+.cp-teacher .cp-choices button[aria-pressed=true]{color:#954028;background:#fff4ea;border-color:#af5332;box-shadow:inset 0 0 0 1px #af5332}
+.cp-teacher small{display:block;color:#587080;font-size:12px}
+.cp-teacher .cp-check,.cp-teacher .cp-controls label{display:flex;align-items:center;gap:10px;margin:16px 0;font-size:14px}
+.cp-teacher .cp-check input{width:17px;height:17px;accent-color:#a64c2d}
+.cp-teacher .cp-controls .cp-go{background:#a74d30;color:white;padding:12px 20px;border:0;border-radius:10px}
+.cp-output,.cp-period{border-top:1px solid #dae3e6;margin-top:20px;padding-top:18px}
+.cp-output progress{width:100%;accent-color:#387b79;height:10px}
+.cp-view{display:grid;grid-template-columns:3fr minmax(180px,1fr);overflow:hidden;background:#eef4f5;border-radius:14px}
+.cp-view img{width:100%;align-self:center}.cp-view>div{padding:16px}
+.cp-view small{margin:12px 0 4px}.cp-view h2{font-size:32px}
+.cp-badge{padding:6px 12px;display:inline-block;background:#e3eaef;border-radius:8px}
+.cp-badge.Red{color:#a01f20;background:#ffe0dc}.cp-badge.Green{color:#116447;background:#d2f5de}.cp-badge.Yellow{color:#6b4904;background:#ffeb97}
+.cp-eventgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.cp-events{border:1px solid #dde4e6;border-radius:12px;padding:14px;overflow-wrap:anywhere}
+.cp-events>div{border-top:1px solid #eee;padding:10px 0}
+.cp-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.cp-recent a,.cp-teacher a{color:#285f85;font-weight:600}.cp-recent a{display:block;padding:8px}
+@media(max-width:720px){.cp-view{grid-template-columns:1fr}}
+@media print{
+ body:has(.cp-output) *{visibility:hidden}
+ body .cp-output,body .cp-output *{visibility:visible}
+ .cp-output{position:absolute;top:0;left:0;width:100%;background:white;margin:0}
+ .cp-output .cp-links,.cp-output progress,.cp-output .cp-view,.cp-output button{display:none}
+ .cp-period{break-inside:avoid}
+}
+
+.cp-table{overflow:auto;max-height:420px;margin-top:16px}.cp-table summary{cursor:pointer;font-weight:650;padding:12px 0}
+@media print{.cp-table{display:none!important}}
+.cp-calibration{border-left:4px solid #247469;background:#f2f8f6;color:#224b50;padding:16px 19px;margin:12px 0;border-radius:4px 12px 12px 4px}.cp-calibration p{margin:6px 0}.cp-calibration small{line-height:1.65;color:#395966}
+.cp-teacher .cp-view>.cp-camera{padding:0;overflow:hidden;position:relative;align-self:center;display:block;aspect-ratio:16/9;width:100%}
+.cp-camera img{display:block;height:100%;width:100%}
+.cp-camera .cp-screen-blur{filter:blur(18px);clip-path:inset(1px)}
+.cp-camera i{position:absolute;border:3px solid #ffdf73;box-shadow:0 0 0 1px #1b3447;box-sizing:border-box}
+.cp-teacher .cp-view>div:last-child{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.cp-teacher .live-board{border-top:1px solid #dae3ea;padding:15px 0}
+.room-watch{background:#fff;color:#173647;border:1px solid #d5e1e4;border-radius:16px;margin:16px 0;padding:20px;overflow-wrap:anywhere}
+.room-watch h2,.room-watch h3{margin:0;font-size:1.15rem}
+.room-watch p{font-size:.9rem;line-height:1.55}
+.room-watch .rowCP{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.room-watch .rowCP b,.room-watch a{color:#086451}
+.room-watch article,.room-watch .idle-period{border-top:1px solid #dae5e4;padding-top:12px;margin-top:12px}
+.room-watch button{border:1px solid #ccd6db;background:#fff;padding:8px 12px;color:#8a3427;border-radius:8px}

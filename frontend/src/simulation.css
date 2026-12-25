@@ -1,0 +1,8 @@
+.simCP .simGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
+.simCP article{border:1px solid #8096aa55;border-radius:12px;padding:1rem;margin:.6rem 0}
+.simCP progress{width:100%;accent-color:#087b70}
+.simCP [data-health=Online]{color:#087b70}
+.simCP [data-health=Reconnecting],.simCP [data-health=Failed]{color:#b45309}
+.simCP figure{display:inline-block;margin:.5rem .8rem 0 0}
+.simCP img{display:block;border-radius:5px}
+.simCP figcaption{font-size:.8rem}

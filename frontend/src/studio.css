@@ -1,0 +1,82 @@
+body{background:#faf7f1;--ink:#253f55;--accent:#315f80;--line:#dfE4e6;--muted:#576e80}
+main>header{background:#fffdf9;color:var(--ink);border-bottom:1px solid #e4e0da;padding:13px clamp(16px,4vw,64px)}
+.cpLogo{display:block;width:52px;height:43px;overflow:hidden;position:relative;border-radius:12px}
+.cpLogo img{width:98px;position:absolute;left:-23px;top:-17px}
+header .status{color:#31675d;background:#e3f3ed;border-radius:24px;padding:5px 14px}
+.rail button[aria-current=page]{background:#f5e1d6;color:#91412f}
+.rail button:hover:enabled{background:#e1ebf1;color:#284d69}
+main>h1{font-size:clamp(30px,3vw,41px);letter-spacing:-1.6px}
+.studio{min-width:0;font-size:15px;--sea:#236c60;--soft:#f0f5f7;--ink:#233f54;font-variant-numeric:tabular-nums}
+.studio .monitor-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,310px);gap:18px;align-items:start}
+.dash .studio section{padding:20px;margin:0 0 18px;min-width:0;overflow:hidden;border:1px solid #e1e5e6;border-radius:18px;background:#fff;box-shadow:0 4px 14px #33475a05}
+.studio .tools,.studio .seek,.studio .log-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.studio .tools>b,.studio .tools h2{margin:0 auto 0 0;font-size:17px;max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.studio .tools>b{flex:1 1 106px}
+.dash .studio button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;padding:10px 14px;line-height:1.35;border-radius:9px;margin:0;color:#fff;background:#365f7c}
+.dash .studio button:hover:enabled{background:#244c67}
+.dash .studio .pale{background:#edf3f6;color:#2c526d}
+.dash .studio .pale:hover:enabled{background:#dce7ec}
+.studio button svg{width:17px;height:17px}
+.studio .screen{aspect-ratio:16/9;position:relative;background:#172c39;overflow:hidden;border-radius:12px;margin:16px 0}
+.studio .media{position:absolute;overflow:hidden}
+.studio .media video,.studio .empty{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.studio .empty{display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 46%,#fafcfc,#e7eff2);color:#456076}
+.studio .empty strong{font-size:clamp(14px,1.2vw,18px);font-weight:600;letter-spacing:-.35px}
+.studio .focus-mark{position:relative;width:88px;height:64px;display:grid;place-items:center;background:linear-gradient(#b96647,#b96647) top left/16px 2px,linear-gradient(#b96647,#b96647) top left/2px 16px,linear-gradient(#b96647,#b96647) bottom right/16px 2px,linear-gradient(#b96647,#b96647) bottom right/2px 16px;background-repeat:no-repeat}
+.studio .focus-mark svg{width:42px;height:42px;color:#486f89}
+.studio .drawing{touch-action:none;cursor:crosshair}
+.studio .zone,.studio .bbox{position:absolute;pointer-events:none;border:2px dashed #94d6fc;background:#5799c009}
+.studio .zone span,.studio .bbox span,.studio .live-chip{position:absolute;left:0;top:0;font:600 12px 'Segoe UI',sans-serif;color:white;background:#254969;padding:3px 6px;white-space:nowrap}
+.studio .bbox{border:2px solid #dae3eb;background:transparent}
+.studio .bbox span{background:#334b5f}
+.studio .bbox.candidate{border-color:#ffbe56}
+.studio .bbox.candidate span{background:#884507}
+.studio .bbox.confirmed{border-color:#5bffbf;background:#1cb37b0b}
+.studio .bbox.confirmed span{background:#12604e}
+.studio .live-chip{pointer-events:none;top:auto;bottom:9px;left:9px;letter-spacing:.65px;padding:5px 9px;border-radius:6px;background:#152f3fda;font-size:11px}
+.dash .studio input[type=range]{accent-color:#af5133;padding:0;cursor:pointer;min-width:0;height:18px;border:0}
+.studio .seek{flex-wrap:nowrap;margin-bottom:14px}
+.studio .seek input{flex:1;margin:0}
+.dash .studio .bottom button:first-child{background:#ac4f32}
+.dash .studio .bottom button:first-child:hover:enabled{background:#943d24}
+.studio .bottom small{margin-left:auto}
+.studio .signal{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#506678;border-radius:20px;background:#edf2f5;padding:5px 10px;font-weight:600}
+.studio .signal:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.studio .signal.present{color:#176654;background:#e4f5ed}
+.studio .signal.checking{color:#965018;background:#fff0d8}
+.studio .timing{padding:18px 16px;background:linear-gradient(125deg,#edf6f4,#f2f6f8);border-radius:12px;margin:17px 0 20px}
+.studio .timing strong{display:block;font-size:clamp(32px,3vw,40px);letter-spacing:-1.4px;font-weight:650;line-height:1.2;color:#225952;margin:4px 0 16px}
+.studio .counts{border-top:1px solid #d0e1e2;display:flex;justify-content:space-between;gap:6px;padding-top:12px;color:#526877;font-size:12px}
+.studio .counts b{display:block;color:#273f51;font-size:19px}
+.studio .threshold{display:block;font-size:14px;font-weight:600}
+.studio .threshold b{float:right;color:#9c4329}
+.studio .threshold input{display:block;width:100%;margin:10px 0 18px}
+.studio .hint{display:block;margin-top:14px}
+.studio .entries{max-height:255px;overflow:auto;margin:12px 0}
+.studio .log-row{padding:10px 0;border-top:1px solid #e7ebed;font-size:14px;gap:20px}
+.studio .log-row button{margin-left:auto}
+.studio .activity-monitor p{font-size:14px;color:#617481;margin:16px 0 5px}
+@media(max-width:930px){
+ .studio .monitor-grid{grid-template-columns:minmax(0,1fr);gap:0}
+ .studio .timing{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+ .studio .timing strong{margin:0}
+ .studio .counts{flex:1;min-width:205px;border:0;padding:0}
+}
+@media(max-width:570px){
+ .dash .studio section{padding:14px}
+ .studio .tools>b{flex-basis:100%}
+ .dash .studio button{font-size:13px;padding:9px 11px}
+ .studio .timing{display:block}
+ .studio .counts{border-top:1px solid #d0e1e2;padding-top:10px;margin-top:12px}
+ .studio .log-row{gap:9px}
+ .studio .empty{gap:6px}
+ .studio .focus-mark{width:62px;height:45px}
+ .studio .focus-mark svg{width:28px;height:28px}
+}
+
+/* Reflect pixels only. Text and track numbers must remain legible. */
+.studio .media video.selfie{transform:scaleX(-1)}
+.dash .studio .mirror-control[aria-pressed=true]{color:#196354;background:#e0f1eb;box-shadow:inset 0 0 0 1px #b4ddd0}
+.studio .detector-mode{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:14px}
+.dash .studio .detector-mode select{font-size:14px;min-width:140px;margin:0;padding:8px 10px;color:#25445c;background:#fafcfd;border-radius:8px;border:1px solid #d7e1e6}
+.studio .mode-note,.studio .file-hint{display:block;font-size:13px;line-height:1.4;margin:10px 0 16px;color:#586f7c}

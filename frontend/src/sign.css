@@ -1,0 +1,11 @@
+main.signin{display:grid;grid-template-columns:minmax(0,440px);place-content:center;min-height:100vh;padding:22px}
+.signin section{padding:clamp(20px,5vw,38px);box-shadow:0 12px 48px #2d435111;border-radius:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px}
+.signin h1{font-size:32px;margin:24px 0 5px;letter-spacing:-1px}
+.signin p{color:#536a7c;margin:0 0 22px}
+.signin label{display:block;font-weight:600;margin:15px 0 6px}
+.signin input{width:100%;padding:12px;border-color:#c4d1db}
+.pw{position:relative}.pw input{padding-right:86px}.pw button{position:absolute;right:6px;top:5px;background:#edf4f8;color:#305873;padding:7px 12px}
+.pw button:hover:enabled{color:white}.signin .go{width:100%;padding:13px;margin:16px 0}
+.signin [role=alert]{color:#ac402c;margin:10px 0 0}
+header .logout{background:#f2e8df;color:#743e2c}header .logout:hover:enabled{color:white}header .status{margin-left:auto}

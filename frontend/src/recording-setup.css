@@ -1,0 +1,37 @@
+.dash .cp-file,.dash .cp-setup fieldset {
+  display:grid;
+  grid-template-columns:minmax(140px,1fr) minmax(245px,1.6fr) auto;
+  align-items:end;
+  gap:16px;
+  border:0;
+  padding:0;
+  margin:0;
+}
+.dash .cp-file{align-items:center;grid-template-columns:auto minmax(160px,1fr) auto}
+.dash .cp-file label,.dash .cp-setup label{font-size:14px;color:#425c6d;font-weight:600;margin:0}
+.dash .cp-file input,.dash .cp-setup input{box-sizing:border-box;width:100%;min-width:0;margin:0;height:44px;font-size:15px;background:#fbfcfc;color:#213d50;border:1px solid #d7e0e4;border-radius:9px;padding:9px 12px}
+.dash .cp-setup input{display:block;margin-top:6px}
+.dash .cp-file input[type=file]{padding:4px;color:#5a6e7a}
+.cp-file input::file-selector-button{border:none;background:#e7eff2;color:#315169;font-weight:600;border-radius:6px;padding:9px 14px;margin-right:12px;cursor:pointer}
+.dash .cp-file button,.dash .cp-setup fieldset button{margin:0;min-height:44px;min-width:128px}
+.dash .cp-setup .rowCP{margin-bottom:14px}
+.dash .cp-setup .rowCP h2,.dash .cp-teacher .rowCP h2{margin:0}
+.dash .cp-setup small{display:block;margin:12px 0 0;color:#566d7a}
+.dash .cp-setup .cp-drift{color:#8a521f}
+.dash .cp-suggest{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef5f5;color:#284656;font-size:14px;margin-top:14px;border-radius:10px;padding:10px 14px}
+.dash .cp-suggest button{margin:0;font-size:14px;padding:8px 12px}
+.dash .cp-teacher .cp-controls{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin:16px 0 0;padding:0}
+.dash .cp-teacher .cp-choices{width:100%;margin:0}
+.dash .cp-teacher label.cp-check{display:flex;align-items:center;margin:0;gap:8px;font-size:14px}
+.dash .cp-check input[type=checkbox]{width:16px;height:16px;min-width:16px;margin:0;accent-color:#386983}
+.dash .cp-teacher .cp-go{margin:0 0 0 auto}
+.dash .cp-setup,.dash .cp-teacher,.dash .upload,.dash .cp-recent{margin:0 0 16px}
+.dash .cp-setup input:focus,.dash .cp-file input:focus{outline:2px solid #528197;outline-offset:2px}
+.dash .cp-setup button:disabled,.dash .cp-teacher .cp-go:disabled{opacity:.6;cursor:default}
+@media(max-width:760px){
+  .dash .cp-file,.dash .cp-setup fieldset{grid-template-columns:minmax(0,1fr);gap:12px}
+  .dash .cp-teacher .cp-go{width:100%;margin:0}
+  .dash .cp-setup label{min-width:0}
+}
+@media print{.dash .cp-setup,.dash .cp-file,.dash .upload,.dash .cp-teacher>.rowCP,.dash .cp-teacher .cp-controls{display:none}}
+

@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review timeline | ClassPulse</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f2;color:#203d50;font:16px/1.5 system-ui,sans-serif}main{max-width:1240px;margin:auto;padding:24px}nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav{justify-content:space-between;border-bottom:1px solid #d8deda;padding-bottom:16px}
+strong,small{letter-spacing:.08em;font-size:12px;text-transform:uppercase;color:#a3462e}h1{font-size:clamp(24px,3vw,36px);margin:20px 0 4px;line-height:1.13}h2{font-size:19px;margin:0 0 10px}p{color:#526977;margin:8px 0 16px}section,aside{border:1px solid #dce1df;background:white;border-radius:18px;padding:20px}article{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:18px}video{background:#193448;width:100%;aspect-ratio:16/9;border-radius:10px;object-fit:contain}button,a{font:inherit;font-size:14px;font-weight:650;cursor:pointer;border:0;color:#21586a;border-radius:9px;background:#eaf1f3;padding:10px 13px;text-decoration:none}
+button:hover,a:hover,button[aria-pressed=true]{background:#244b60;color:#fff}button:disabled{opacity:.48;cursor:default}#yes{background:#176e65;color:white}#no{background:#a94b31;color:white}#samples{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:15px 0}#samples button{height:17px;border-radius:4px;padding:0}#samples .present{background:#238579}#samples .absent{background:#ca6547}#samples .unclear{background:#e6bc73}#samples .current{outline:2px solid #193448;outline-offset:1px}
+#facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}#facts div{background:#f3f7f7;padding:10px;border-radius:8px;font-size:13px}b{display:block;font-size:20px}#events{max-height:270px;overflow:auto}#events button{display:block;width:100%;margin:5px 0;text-align:left}#info{font-weight:600}#error{color:#973a25}#mark{border:none;padding:0;margin:0}#eventPanel{margin-top:14px}#mark button{flex:1}hr{border:0;border-top:1px solid #dedede;margin:20px 0}@media(max-width:780px){article{grid-template-columns:1fr}main{padding:12px}section,aside{padding:13px}#samples{grid-template-columns:repeat(10,1fr)}}
+</style></head><body><main>
+<nav><strong>ClassPulse &nbsp; / &nbsp; Local review</strong><a id="back" href="/">Back to report</a></nav>
+<h1 id="title">Review timeline</h1><p id="description">Loading local report…</p>
+<div id="error" role="alert"></div>
+<article><section><video controls playsinline id="movie" preload="metadata" disablepictureinpicture></video>
+<p id="info" aria-live="polite">Select a sample</p>
+<fieldset id="mark" disabled><div class="row"><button id="yes">Present</button><button id="no">Absent</button><button id="unsure">Unclear</button><button id="reset">Clear</button></div></fieldset>
+<div id="samples"></div>
+<div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="pending">Next unreviewed</button></div>
+<p>Judge the role at the selected timestamp. Watch a few seconds around it if needed. Use Unclear when the role is ambiguous. Labels stay separate from model outputs.</p></section>
+<div><aside><small>Human check</small><h2 id="count">No labels yet</h2><div id="facts"></div>
+<p id="counts"></p><button id="download" disabled>Download review CSV</button>
+<p>Only present and absent labels count. A sample measures agreement on this recording. It cannot certify overall accuracy.</p></aside>
+<aside id="eventPanel"><h2>Events to inspect</h2><div id="events"></div></aside></div></article>
+</main><script src="/review.js"></script></body></html>
