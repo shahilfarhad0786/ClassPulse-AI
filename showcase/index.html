@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore teacher presence and punctuality across two simulated classrooms. A computer vision project by Md Shahil Farhad.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ClassPulse AI · Teacher Presence &amp; Class Punctuality</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="classpulse.webp">
+<script src="cases.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body id="overview">
+<header><div class="wrap nav">
+<a href="#overview" class="brand" aria-label="ClassPulse AI home"><span class="logo"><img src="classpulse.webp" alt=""></span><span>ClassPulse <b>AI</b><small>Smart Class Analytics</small></span></a>
+<nav id="links" aria-label="Page sections"><a href="#overview" aria-current="location">Overview</a><a href="#demo">Interactive demo</a><a href="#system">Architecture</a><a href="#validation">Validation</a></nav>
+<a class="topcta" href="#demo">Try demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main>
+<section class="wrap intro">
+<div class="story">
+<div class="label">Computer vision project</div>
+<h1>Teacher presence.<br><em>Class punctuality.</em></h1>
+<p>ClassPulse AI tracks when teachers arrive, leave and return. It compares each event with the timetable and flags gaps in camera coverage for review.</p>
+<div class="actions"><a class="primary" href="#demo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8Z"/></svg>Explore the demo</a><a href="#system">How it works <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a></div>
+<div class="byline">Project by <strong>Md Shahil Farhad</strong></div>
+</div>
+<figure class="hero">
+<img src="teacher.png" alt="AI-generated classroom showing a teacher at the board">
+<span class="trackbox" aria-hidden="true"><i></i><em>Teacher</em></span>
+<div class="headcam"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 10l6-3v10l-6-3"/></svg> Room 101</span><time>09:20:00</time></div>
+<figcaption><b>Teacher detected</b><span>Synthetic preview</span></figcaption>
+</figure>
+</section>
+<div class="wrap strip" aria-label="Local validation highlights">
+<div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 10l6-3v10l-6-3"/></svg><span><strong>2</strong>Concurrent RTSP streams</span></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v5l4 2"/></svg><span><strong>8 hours</strong>Simulated school day</span></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"/></svg><span><strong>16</strong>Periods recorded</span></div><div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l8-3 8 3v6q0 7-8 11-8-4-8-11ZM8 12l3 3 5-6"/></svg><span><strong>50</strong>Automated checks passed</span></div>
+</div>
+<section id="demo">
+<div class="wrap">
+<div class="lead"><div><div class="label">Interactive demo</div><h2>Classroom replay</h2><p>Switch rooms, select an event or test a five-minute camera outage.</p></div>
+<div class="tabs" role="group" aria-label="Classroom"><button aria-pressed="true" data-room="0">Room 101</button><button aria-pressed="false" data-room="1">Room 102</button></div></div>
+<div class="grid">
+<section class="panel" aria-label="Replay">
+
+<div class="scene">
+<img class="classroom" src="empty.png" alt="Generated classroom">
+<img class="classroom" id="person" src="teacher.png" alt="">
+<span id="beacon"><span class="trackbox" aria-hidden="true"><i></i><em>Teacher</em></span></span>
+<div id="lost" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 10l6-3v10l-6-3"/></svg><strong>Camera offline</strong><small>Presence is unknown</small></div>
+<div class="sceneHead"><div class="badge" id="state"></div><time id="clock"></time></div>
+<div class="sceneFoot"><span id="feed"></span><span>Synthetic replay</span></div></div>
+<div class="player">
+<div class="line"><button class="play" id="play">Play</button><button id="speed" title="Change playback speed">60×</button>
+<div id="track"><div id="bars"></div><input id="seek" type="range" min="0" max="1800" value="1200" aria-label="Replay time"><div class="ticks"><span>09:00</span><span>09:15</span><span>09:30</span></div></div></div>
+<div class="legend"><span>Detected</span><span>Not detected</span><span>No data</span></div>
+</div>
+<label class="fault"><input id="gap" type="checkbox" role="switch"><span class="toggle"></span><span><b>Simulate camera outage</b><small>Remove coverage from 09:04 to 09:09.</small></span></label>
+</section>
+<section class="panel report" aria-label="Period report">
+<div class="row"><h2>Period report</h2><button id="finish">Jump to end →</button></div>
+<div class="metrics"><div><span>Time detected</span><strong id="det"></strong></div><div><span>Footage coverage</span><strong id="cov"></strong></div></div>
+<div class="verdict"><span>75% presence rule</span><b id="target"></b></div>
+<p class="reason" id="why"></p>
+<div class="row"><h3>Event timeline</h3><span class="sub">Select to replay</span></div>
+<div id="events"></div>
+<button class="download" id="save">↓ &nbsp; Download period report</button>
+</section>
+</div>
+
+<div class="caption"><span>AI-generated scenes · Scripted observations · No real CCTV connection</span><button id="how">Timing rules <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
+</div></section>
+<section class="wrap part" id="system"><div class="label">Architecture</div>
+<h2>From video to a period report</h2>
+<p class="prose">The local application runs a separate worker for each room. This browser demo uses results generated by the same Python timing rules.</p>
+<div class="process">
+<article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 10l6-3v10l-6-3"/></svg><h3>Capture</h3><p>OpenCV reads authorized recordings or RTSP streams. Each camera can reconnect independently.</p><strong>OpenCV · RTSP</strong></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M8 12a4 4 0 1 1 8 0 4 4 0 0 1-8 0"/></svg><h3>Track</h3><p>Teacher tracking uses a teaching zone and seat exclusions to reduce false detections. Students are never identified.</p><strong>YOLO11 · PyTorch</strong></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v5l4 2"/></svg><h3>Evaluate</h3><p>The timetable sets the arrival window. A departure needs ten continuous seconds of observed absence.</p><strong>Python · SQLite</strong></article><article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18h17M9 16v-4M14 16V5m5 11V9"/></svg><h3>Review</h3><p>The dashboard shows arrivals, confirmed departures and returns. Uncertain decisions stay marked as No data.</p><strong>FastAPI · React</strong></article>
+</div></section>
+<section id="validation"><div class="wrap proof"><div><div class="label">Validation</div><h2>What the tests show</h2><p>These results come from local engineering tests. Real classroom accuracy still requires an authorized pilot with labelled examples.</p></div>
+<div class="facts">
+<details open><summary>Two-stream CPU test</summary><p>Two 5 FPS synthetic RTSP streams ran for three minutes after warm-up. One recovered from an induced outage. The other continued without a retry. Some frames dropped at startup.</p></details>
+<details><summary>Eight-hour simulated timetable</summary><p>Two rooms completed 16 periods with 24 alerts and 16 returns across one restart. This test advanced a scripted clock to check scheduling and recovery.</p></details>
+<details><summary>50 automated checks</summary><p>The local suite covered timing boundaries, tracking, recording playback, CPU and GPU execution, and the frontend build. These checks do not measure classroom accuracy.</p></details>
+<details><summary>Privacy and limitations</summary><p>ClassPulse estimates teacher presence without identifying students. Real camera angles, front-row false positives and distant teachers need field testing. Alerts require human review.</p></details>
+</div></div></section></main>
+<footer class="wrap"><span>ClassPulse AI &nbsp; / &nbsp; Md Shahil Farhad</span><a href="#overview">Back to top ↑</a></footer>
+<dialog id="info" aria-labelledby="dialogtitle"><form method="dialog"><button aria-label="Close" class="close">×</button></form>
+<div class="label">ABOUT THE PROJECT</div><h2 id="dialogtitle">Timing rules</h2>
+<p>The local application processes each classroom separately. OpenCV reads video, a YOLO11 model proposes teacher locations, and tracking checks the teaching zone and excluded seats. The system estimates presence without identifying students.</p>
+<h3>What this demo shows</h3>
+<p>Scripted observations pass through the same Python timing engine used in the local app. The browser replays those results with generated still images. No camera, model weights or personal data are loaded here.</p>
+<h3>How decisions are made</h3>
+<ul><li>Arrival through 5 minutes is on time. After 5 through 15 minutes is late.</li><li>With sufficient coverage, no arrival by 15 minutes means “Not attended”.</li><li>Departure requires 10 continuous observed seconds of absence. Leaving more than 5 minutes before the end is early. A return updates the alert.</li><li>At least 22 minutes 30 seconds in a fully observed 30-minute class meets 75%. A coverage gap leaves this decision unresolved.</li></ul>
+<p>Real classroom accuracy still needs a supervised, authorized pilot. Alerts require human review.</p></dialog>
+</body></html>
