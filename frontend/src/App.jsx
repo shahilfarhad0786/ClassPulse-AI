@@ -1,4 +1,4 @@
-import {RecentRuns,LiveBoard} from './Classroom.jsx'
+import {RecentRuns,LiveBoard,SimulationReports} from './Classroom.jsx'
 import AnalysisJobs from './AnalysisJobs.jsx'
 
 import Studio from './Studio.jsx'
@@ -446,6 +446,7 @@ export default function App({rows,refresh,loading,historyError,logout}) {
       {['Overview','Reports'].includes(page) && historyError && <p role="alert">{historyError}</p>}
       {['Overview','Timetable'].includes(page) && scheduleError && <p role="alert">{scheduleError}</p>}
       {page==='Overview' && <Overview {...{rows,slots,open,loading,historyError,scheduleError}}/>}
+      {page==='Reports' && <SimulationReports/>}
       {page==='Reports' && <AnalysisJobs/>}
       {page==='Reports' && <RecentRuns/>}
       {page==='Reports' && <ReportList rows={rows} admin/>}

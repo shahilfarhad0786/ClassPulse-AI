@@ -44,7 +44,7 @@ export function ReportList({rows,admin=false}){
  const filtered=rows.filter(r=>[r.room,r.assessment.period,r.assessment.status,r.assessment.end_assessment?.status].join(' ').toLowerCase().includes(search.trim().toLowerCase()))
  return <section className="archiveCP"><div className="rowCP"><input aria-label="Search reports" type="search" placeholder="Room, period or status" value={search} onChange={e=>setSearch(e.target.value)}/>
  {admin&&<button disabled={!filtered.length} onClick={()=>exportRows(filtered)}><Icon name="download"/> Export CSV</button>}</div>
- {!filtered.length&&<p>{rows.length?'No matching reports.':'Completed analyses will appear here.'}</p>}
+ {!filtered.length&&<p>{rows.length?'No matching reports.':'Completed recording analyses will appear here.'}</p>}
  {filtered.map(r=><details key={r.video_id}><summary>{r.room} · {r.assessment.period??'Unmatched period'} · {r.assessment.status}</summary>
  {admin&&r.assessment.classroom_run&&<a href={'?recording='+r.assessment.recording_id+'&run='+r.assessment.classroom_run}>Open report</a>}
  <p>Saved {saved(r)} IST · Class end · {r.assessment.end_assessment?.status??'Unavailable'}</p>

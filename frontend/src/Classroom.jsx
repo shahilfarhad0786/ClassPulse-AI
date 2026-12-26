@@ -330,6 +330,10 @@ export default function Classroom({video,ready,saved,onBusy}){
 
 
 
+export function SimulationReports(){
+ return <Simulation api={api} reportsOnly/>
+}
+
 export function LiveBoard({slots}){
  return <><CameraBoard api={api}/><ReplayBoard slots={slots}/><Simulation api={api}/></>
 }

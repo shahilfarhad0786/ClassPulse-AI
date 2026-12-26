@@ -6,7 +6,7 @@
 
 A teacher steps out for a minute. A camera goes offline for five. Those events should produce different reports. ClassPulse tracks teacher presence against the timetable, confirms departures, and keeps missing footage separate from observed absence.
 
-[Try the replay](#run-the-replay) · [Architecture](#how-it-works) · [Validation](#what-was-tested) · [Privacy](#privacy-and-limits)
+[**Open live demo**](https://darling-daffodil-2aafa6.netlify.app/) · [Run offline](#run-the-replay) · [Architecture](#how-it-works) · [Validation](#what-was-tested) · [Privacy](#privacy-and-limits)
 
 ![ClassPulse AI project overview and synthetic teacher presence example](portfolio/overview.png)
 
@@ -84,7 +84,7 @@ python -m backend.staff admin --role admin
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8010
 ```
 
-Open http://127.0.0.1:8010 and choose **Two-room simulation** using the account you created. This source edition omits the institutional metrics panels, camera configuration, trained weights, and private files. The simulation uses scripted inputs. Recorded and live neural inference require the original validated checkpoints, which are excluded.
+Open http://127.0.0.1:8010 and choose **Two-room simulation** using the account you created. This source edition omits the institutional metrics panels, camera configuration, trained weights, and private files. The simulation uses scripted inputs. Open **Class Reports** as admin to review completed demo rooms separately from saved recordings. Clearing the simulation also clears its reports. Recorded and live neural inference require the original validated checkpoints, which are excluded.
 
 ## What was tested
 
