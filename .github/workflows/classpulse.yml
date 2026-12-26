@@ -1,0 +1,25 @@
+name: ClassPulse checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -B test_timing_edges.py
+      - run: python -B test_validation_edges.py
+      - run: python -B generate_showcase.py && git diff --exit-code -- showcase/cases.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        working-directory: frontend
+      - run: node test-simulation-reports.mjs
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
